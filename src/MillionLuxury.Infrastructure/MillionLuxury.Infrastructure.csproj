@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MongoDB.Driver" Version="2.23.1" />
+    <ProjectReference Include="../MillionLuxury.Domain/MillionLuxury.Domain.csproj" />
+    <ProjectReference Include="../MillionLuxury.Application/MillionLuxury.Application.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -43,14 +43,12 @@ public class PropertyService : IPropertyService
             CodeInternal = p.CodeInternal,
             Year = p.Year,
             OwnerId = p.OwnerId.ToString(),
-            Image = p.Images.FirstOrDefault(i => i.Enabled) is PropertyImage enabledImage
-                ? new PropertyImageDto
-                {
-                    Id = enabledImage.Id.ToString(),
-                    File = enabledImage.File,
-                    Enabled = true
-                }
-                : null,
+            Images = p.Images.Select(img => new PropertyImageDto
+            {
+                Id = img.Id.ToString(),
+                File = img.File,
+                Enabled = img.Enabled
+            }).ToList(),
             CreatedAt = p.CreatedAt,
             UpdatedAt = p.UpdatedAt
         }).ToList();
@@ -79,14 +77,12 @@ public class PropertyService : IPropertyService
             CodeInternal = property.CodeInternal,
             Year = property.Year,
             OwnerId = property.OwnerId.ToString(),
-            Image = property.Images.FirstOrDefault(i => i.Enabled) is PropertyImage enabledImage
-                ? new PropertyImageDto
-                {
-                    Id = enabledImage.Id.ToString(),
-                    File = enabledImage.File,
-                    Enabled = true
-                }
-                : null,
+            Images = property.Images.Select(img => new PropertyImageDto
+            {
+                Id = img.Id.ToString(),
+                File = img.File,
+                Enabled = img.Enabled
+            }).ToList(),
             CreatedAt = property.CreatedAt,
             UpdatedAt = property.UpdatedAt
         };

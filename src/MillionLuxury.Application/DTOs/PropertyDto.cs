@@ -9,7 +9,7 @@ public record PropertyDto
     public string CodeInternal { get; set; } = string.Empty;
     public int Year { get; set; }
     public string OwnerId { get; set; } = string.Empty;
-    public PropertyImageDto? Image { get; set; }
+    public List<PropertyImageDto> Images { get; set; } = new();
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 }
